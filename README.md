@@ -5,6 +5,14 @@ MoveIt 2 inside Docker. A camera looks down at the table, finds coloured cubes, 
 each one is in the arm's frame, and the arm picks them up and sorts them. The mobile base is in
 [manibot](https://github.com/mohamed-m-saber/manibot).
 
+<p>
+  <img src="docs/manibot.jpg" width="42%" alt="Manibot mobile manipulator">
+  <img src="docs/manibot_pick_place.jpg" width="56%" alt="Manibot picking up an object">
+</p>
+
+▶️ **Video:** [ManiBot Orin: autonomous manipulation and navigation platform](https://www.youtube.com/watch?v=CCtYUMaw_nc)
+· [Product page](https://robox-industries.com/products/manibot-orin)
+
 ## How it works
 
 1. **Detection** ([vision_utils.py](armbot_mani_ws/src/arm_control_py/arm_control_py/vision_utils.py)):
