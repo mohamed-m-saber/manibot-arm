@@ -1,0 +1,66 @@
+# Per-robot arm configuration.
+# Edit the values below for THIS robot — never edit them in the Python
+# source, the node loads this file at startup instead.
+#
+# This robot runs exactly one of: pick_and_place_server.py (color sorting),
+# qr_pick_and_place_server.py, or stack_pick_and_place_server.py — so this
+# file only ever needs to hold values for whichever one that is. All three
+# read the same top-level keys from this same file (see each file's
+# DEFAULT_CONFIG for what it expects); nothing bad happens if you leave in
+# keys another variant wouldn't use, but they'll simply be ignored.
+#
+# You only need to list what actually differs for this robot — anything
+# you omit falls back to that node's built-in default.
+
+gripper_value: 330
+pick_z: 0.01          # pick_and_place_server.py / qr: 0.01ish | stack_pick_and_place_server.py: 0.03ish — match whichever node this robot runs
+approach_z: 0.20       # stack_pick_and_place_server.py default is 0.22
+place_z: 0.15          # stack_pick_and_place_server.py default is 0.02
+
+pulse_per_degree: 4.1667   # 1000 pulses / 240 degrees — only change if this robot's servos differ
+
+# Only used by pick_and_place_server.py (color) and qr_pick_and_place_server.py.
+# Ignored by stack_pick_and_place_server.py.
+predefined_xyz_poses:
+  red:   {x: -0.083, y: 0.330}
+  green: {x: 0.151,  y: 0.330}
+  blue:  {x: 0.033,  y: 0.330}
+
+
+# Per-joint limits and mechanical correction factor. "correction" is a
+# multiplier applied to the commanded radian value before it's converted to
+# a servo pulse — use it to compensate for a joint whose linkage/servo
+# doesn't move 1:1 with the planned angle (this is what used to be a
+# hardcoded 1.48/1.57 special-case for joint_four only; any joint can have
+# one now). Used by all three node variants.
+joints:
+  joint_one:
+    lower: -1.57
+    upper: 1.57
+    reverse: false
+    correction: 1.0
+  joint_two:
+    lower: -1.12
+    upper: 1.12
+    reverse: false
+    correction: 1.0
+  joint_three:
+    lower: -1.57
+    upper: 1.57
+    reverse: true
+    correction: 1.0
+  joint_four:
+    lower: -1.57
+    upper: 1.57
+    reverse: true
+    correction: 0.9427   # 1.48 / 1.57 — this robot's known joint_four offset
+  joint_five:
+    lower: -1.57
+    upper: 1.57
+    reverse: false
+    correction: 1.0
+  joint_six:               # gripper — pulse range, not radians
+    lower: 0
+    upper: 1000
+    reverse: false
+    correction: 1.0

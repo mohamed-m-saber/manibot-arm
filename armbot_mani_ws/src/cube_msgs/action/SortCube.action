@@ -1,0 +1,11 @@
+# Goal  (mobile robot → arm)
+# No parameters needed — arm decides everything autonomously
+string task_id        # optional label e.g. "sort_001"
+---
+# Result (arm → mobile robot)
+bool   success
+string color          # e.g. "red", "green", "blue" — which cube was placed
+string message        # e.g. "Red cube placed successfully" or error detail
+---
+# Feedback (arm → mobile robot, live status)
+string status         # e.g. "Moving to home", "Detecting cube", "Placing cube"

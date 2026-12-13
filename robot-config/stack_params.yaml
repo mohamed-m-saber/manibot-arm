@@ -1,0 +1,53 @@
+# Per-robot config for stack_pick_and_place_server.py.
+# Edit the values below for THIS robot — never edit them in the Python
+# source. You only need to list what actually differs; anything you
+# omit falls back to this node's built-in default.
+#
+# NOTE: these defaults are intentionally different from
+# arm_params.yaml / qr_params.yaml (e.g. place_z is 0.02 here, not
+# 0.15) — that's the whole point of this being a separate file: nothing
+# from the color/QR nodes' config can leak in and override stacking's
+# values, and vice versa.
+
+gripper_value: 330
+pick_z: 0.03
+approach_z: 0.22
+place_z: 0.02
+
+pulse_per_degree: 4.1667   # 1000 pulses / 240 degrees — only change if this robot's servos differ
+
+# Per-joint limits and mechanical correction factor. "correction" is a
+# multiplier applied to the commanded radian value before it's converted to
+# a servo pulse — use it to compensate for a joint whose linkage/servo
+# doesn't move 1:1 with the planned angle.
+joints:
+  joint_one:
+    lower: -1.57
+    upper: 1.57
+    reverse: false
+    correction: 1.0
+  joint_two:
+    lower: -1.12
+    upper: 1.12
+    reverse: false
+    correction: 1.0
+  joint_three:
+    lower: -1.57
+    upper: 1.57
+    reverse: true
+    correction: 1.0
+  joint_four:
+    lower: -1.57
+    upper: 1.57
+    reverse: true
+    correction: 0.9427   # 1.48 / 1.57 — this robot's known joint_four offset
+  joint_five:
+    lower: -1.57
+    upper: 1.57
+    reverse: false
+    correction: 1.0
+  joint_six:               # gripper — pulse range, not radians
+    lower: 0
+    upper: 1000
+    reverse: false
+    correction: 1.0

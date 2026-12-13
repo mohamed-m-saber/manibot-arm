@@ -1,0 +1,16 @@
+
+moveit_controller_manager: "moveit_simple_controller_manager/MoveItSimpleControllerManager"
+
+controller_names:
+  - arm_controller
+
+arm_controller:
+  type: FollowJointTrajectory
+  joints:
+    - joint_one
+    - joint_two
+    - joint_three
+    - joint_four
+    - joint_five
+  action_ns: /arm_controller/follow_joint_trajectory
+  default: true

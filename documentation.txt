@@ -1,0 +1,14 @@
+1.for building:     sudo docker build --no-cache -t my_image .
+
+2.for installation: docker exec -u 0 -it admiring_hypatia apt-get update && docker exec -u 0 -it admiring_hypatia apt-get install -y ros-jazzy-rmw-cyclonedds-cpp
+
+3. finding running container id : docker ps     ----- for example(admiring_hypatia)
+
+4. run the container: docker run -it \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v $HOME/.Xauthority:/home/armbot/.Xauthority:rw \
+  -e XAUTHORITY=/home/armbot/.Xauthority \
+  --net=host \
+  --name armbot_container \
+  my_image

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+ This is a format for representing semantic information about the robot structure.
+ A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="robox_arm">
+<!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+<!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+<!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+<!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+<!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+<group name="arm">
+<joint name="joint_one"/>
+<joint name="joint_two"/>
+<joint name="joint_three"/>
+<joint name="joint_four"/>
+<joint name="joint_five"/>
+<joint name="link_five_to_ik_frame"/>
+</group>
+<group name="gripper">
+<joint name="joint_six"/>
+<joint name="joint_seven"/>
+<link name="CameraLink"/>
+</group>
+<!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+<group_state name="home_pose" group="arm">
+<joint name="joint_five" value="0"/>
+<joint name="joint_four" value="0"/>
+<joint name="joint_one" value="0"/>
+<joint name="joint_three" value="0"/>
+<joint name="joint_two" value="0"/>
+</group_state>
+<!--END EFFECTOR: Purpose: Represent information about an end effector.-->
+<end_effector name="end_effector" parent_link="ik_frame" group="gripper"/>
+<!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+<disable_collisions link1="base_link" link2="link_one" reason="Adjacent"/>
+<disable_collisions link1="base_link" link2="link_three" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_four" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_one" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_seven" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_six" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_three" reason="Never"/>
+<disable_collisions link1="ik_frame" link2="link_two" reason="Never"/>
+<disable_collisions link1="link_five" link2="ik_frame" reason="Adjacent"/>
+<disable_collisions link1="link_five" link2="link_four" reason="Adjacent"/>
+<disable_collisions link1="link_five" link2="link_one" reason="Never"/>
+<disable_collisions link1="link_five" link2="link_seven" reason="Adjacent"/>
+<disable_collisions link1="link_five" link2="link_six" reason="Adjacent"/>
+<disable_collisions link1="link_five" link2="link_three" reason="Never"/>
+<disable_collisions link1="link_five" link2="link_two" reason="Never"/>
+<disable_collisions link1="link_four" link2="link_one" reason="Never"/>
+<disable_collisions link1="link_four" link2="link_seven" reason="Never"/>
+<disable_collisions link1="link_four" link2="link_six" reason="Never"/>
+<disable_collisions link1="link_four" link2="link_three" reason="Adjacent"/>
+<disable_collisions link1="link_four" link2="link_two" reason="Never"/>
+<disable_collisions link1="link_one" link2="link_seven" reason="Never"/>
+<disable_collisions link1="link_one" link2="link_six" reason="Never"/>
+<disable_collisions link1="link_one" link2="link_three" reason="Never"/>
+<disable_collisions link1="link_one" link2="link_two" reason="Adjacent"/>
+<disable_collisions link1="link_seven" link2="link_three" reason="Never"/>
+<disable_collisions link1="link_seven" link2="link_two" reason="Never"/>
+<disable_collisions link1="link_six" link2="link_three" reason="Never"/>
+<disable_collisions link1="link_six" link2="link_two" reason="Never"/>
+<disable_collisions link1="link_six" link2="link_two" reason="Never"/>
+
+<disable_collisions link1="CameraLink" link2="link_four" reason="Never"/>
+
+<disable_collisions link1="CameraLink" link2="link_five" reason="Never"/>
+
+<disable_collisions link1="link_three" link2="link_two" reason="Adjacent"/>
+</robot>

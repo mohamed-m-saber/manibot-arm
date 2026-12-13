@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.bak*
+build/
+install/
+log/
+robot-config/openrouter_api_key
